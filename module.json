@@ -1,0 +1,40 @@
+{
+    "identifier": "identity",
+    "name": "Identity",
+    "type": "service",
+    "version": "0.1.0",
+    "require": {
+        "tymon/jwt-auth": "^2.0"
+    },
+    "dependencies": [],
+    "lifecycle": "App\\Modules\\Identity\\Infrastructure\\IdentityModuleLifecycle",
+    "providers": [
+        "App\\Modules\\Identity\\Infrastructure\\IdentityServiceProvider"
+    ],
+    "capabilities": {
+        "service": "identity",
+        "serviceActions": [
+            "identity.ping",
+            "identity.users.create",
+            "identity.users.show",
+            "identity.users.list",
+            "identity.users.update",
+            "identity.users.delete",
+            "identity.users.resolve",
+            "identity.users.register",
+            "identity.users.login"
+        ],
+        "routes": [
+            "/api/v1/identity/ping",
+            "/api/v1/identity/auth/register",
+            "/api/v1/identity/auth/login",
+            "/api/v1/identity/auth/me",
+            "/api/v1/identity/auth/logout",
+            "/api/v1/identity/auth/refresh",
+            "/internal/v1/identity/users/resolve"
+        ],
+        "commands": [
+            "identity:ping"
+        ]
+    }
+}
